@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,13 +8,23 @@
 
 </head>
 <body>
-    <h1>Painel Financeiro</h1>
-    <p>Saldo: R$ <span id="saldo">0.00</span></p>
-    <input type="number" id="inputValor" placeholder="Digite um valor para adicionar ao saldo">
-    <button id="btn-adicionar">Adicionar R$ 10</button>
-    <button id="btn-retirar">Retirar valor</button>
+    <div class="container">
+        <h1>Smart Finance 💰</h1>
 
+        <div class="saldo-card">
+            <p>Seu saldo Atual</p>
+            <h2> R$ <span id="saldo">0.00</span></h2>
+        </div>
 
+        <div class="controles">
+            <input type="number" id="inputValor" placeholder="Digite um valor para adicionar ao saldo">
+            <div class="botoes"> 
+                <button id="btn-adicionar">Adicionar</button>
+                <button id="btn-retirar">Retirar</button>
+            </div>
+        </div>   
+
+    </div>
    <script src="script.js"></script>
 </body>
 </html>
