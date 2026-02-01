@@ -1,13 +1,32 @@
-let saldo = 0;
+let saldo;
 const elementoSaldo = document.getElementById('saldo');
 const botao = document.getElementById('btn-adicionar');
 const inputValor = document.getElementById('inputValor')
 const botaoRetirar = document.getElementById('btn-retirar')
 
+function verificarSaldoStorage(){
+    const saldoStorage = localStorage.getItem("saldoSalvoStorage");
+    if(saldoStorage !== null){
+        saldo = Number(saldoStorage);
+        atualizarTela()
+    }else{
+       saldo = 0;
+       atualizarTela();
+    }
+}
+
 function atualizarTela() {
     elementoSaldo.innerText = saldo.toFixed(2);
     inputValor.value = ""; // Aproveite e limpe o input aqui também!
+    if(saldo >= 0){
+        elementoSaldo.style.color ="#00b894";
+    }else{
+        elementoSaldo.style.color = "#d63031";
+        }
+        localStorage.setItem("saldoSalvoStorage",saldo);
+    
 }
+verificarSaldoStorage();
 
 botao.addEventListener('click', ()=>{
 
